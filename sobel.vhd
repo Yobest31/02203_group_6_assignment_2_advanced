@@ -36,12 +36,7 @@ architecture sobel_rtl of sobel is
     gy := (bl + shift_left(bm, 1) + br) - (tl + shift_left(tm, 1) + tr);
 
     mag := unsigned(abs(gx)) + unsigned(abs(gy)); -- max 2040, fits 12 bits
-
-    if mag > 255 then
-      return std_logic_vector(to_unsigned(255, 8));
-    else
-      return std_logic_vector(mag(7 downto 0));
-    end if;
+    return std_logic_vector(mag(10 downto 3)); -- shift right by 3
   end function;
 begin
 
